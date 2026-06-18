@@ -130,6 +130,7 @@ const Signup = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  autocomplete="new-password"
                   className="w-full pl-10 pr-10 py-2 border border-slate-200 bg-white rounded-lg dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"
                   placeholder="••••••••"
                 />
@@ -155,6 +156,7 @@ const Signup = () => {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
+                  autocomplete="new-password"
                   className="w-full pl-10 pr-4 py-2 border border-slate-200 bg-white rounded-lg dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"
                   placeholder="••••••••"
                 />

@@ -114,6 +114,7 @@ const Login = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
+                  autocomplete="current-password"
                   className="w-full pl-10 pr-10 py-2 border border-slate-200 bg-white rounded-lg dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"
                   placeholder="••••••••"
                 />
