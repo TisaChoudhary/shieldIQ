@@ -1,0 +1,197 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Seller",
+      "email": "seller@shieldiq.com",
+      "password": "$2a$10$9mAH.IKF4BMEAeeaHdXIQu0O0ANmg9m6NlfPhYTAcnjp51OETl/2.",
+      "created_at": "2026-06-18T16:21:50.728Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "order_id": "ORD-9801",
+      "product_name": "Apple iPhone 15 Pro",
+      "customer_id": "CUST-302",
+      "original_weight": 0.45,
+      "order_date": "2026-06-01"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "order_id": "ORD-7742",
+      "product_name": "Sony WH-1000XM5 Headphones",
+      "customer_id": "CUST-881",
+      "original_weight": 1.25,
+      "order_date": "2026-06-02"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "order_id": "ORD-1044",
+      "product_name": "Patagonia Torrentshell Jacket",
+      "customer_id": "CUST-149",
+      "original_weight": 0.9,
+      "order_date": "2026-06-05"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "order_id": "ORD-5509",
+      "product_name": "Logitech MX Master 3S Mouse",
+      "customer_id": "CUST-410",
+      "original_weight": 0.7,
+      "order_date": "2026-06-08"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "order_id": "ORD-2287",
+      "product_name": "Nike Air Max 270 Sneakers",
+      "customer_id": "CUST-292",
+      "original_weight": 2.1,
+      "order_date": "2026-06-10"
+    },
+    {
+      "id": 6,
+      "user_id": 1,
+      "order_id": "ORD-6611",
+      "product_name": "Yeti Rambler 20oz Tumbler",
+      "customer_id": "CUST-521",
+      "original_weight": 0.95,
+      "order_date": "2026-06-11"
+    },
+    {
+      "id": 7,
+      "user_id": 1,
+      "order_id": "ORD-8921",
+      "product_name": "Samsung 27-inch Curved Monitor",
+      "customer_id": "CUST-614",
+      "original_weight": 12.4,
+      "order_date": "2026-06-12"
+    },
+    {
+      "id": 8,
+      "user_id": 1,
+      "order_id": "ORD-3004",
+      "product_name": "DJI Mini 4 Pro Drone Fly More",
+      "customer_id": "CUST-780",
+      "original_weight": 1.8,
+      "order_date": "2026-06-14"
+    }
+  ],
+  "returns": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "return_id": "RET-019",
+      "order_id": "ORD-9801",
+      "returned_weight": 0.15,
+      "return_date": "2026-06-08"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "return_id": "RET-552",
+      "order_id": "ORD-7742",
+      "returned_weight": 1.23,
+      "return_date": "2026-06-10"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "return_id": "RET-881",
+      "order_id": "ORD-1044",
+      "returned_weight": 0.81,
+      "return_date": "2026-06-11"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "return_id": "RET-204",
+      "order_id": "ORD-5509",
+      "returned_weight": 0.69,
+      "return_date": "2026-06-12"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "return_id": "RET-109",
+      "order_id": "ORD-2287",
+      "returned_weight": 1.25,
+      "return_date": "2026-06-14"
+    },
+    {
+      "id": 6,
+      "user_id": 1,
+      "return_id": "RET-300",
+      "order_id": "ORD-8921",
+      "returned_weight": 15.5,
+      "return_date": "2026-06-16"
+    }
+  ],
+  "fraud_alerts": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "order_id": "ORD-9801",
+      "fraud_score": 100,
+      "risk_level": "High Risk",
+      "reason": "Critical weight mismatch of 66.67% detected. High probability of items missing or substituted. Returned package is lighter than original shipment.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.737Z"
+    },
+    {
+      "id": 2,
+      "user_id": 1,
+      "order_id": "ORD-7742",
+      "fraud_score": 6,
+      "risk_level": "Low Risk",
+      "reason": "Normal weight difference of 1.6%. Weight is within acceptable tolerance.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.739Z"
+    },
+    {
+      "id": 3,
+      "user_id": 1,
+      "order_id": "ORD-1044",
+      "fraud_score": 42,
+      "risk_level": "Medium Risk",
+      "reason": "Moderate weight mismatch of 10% detected. Package weight does not align with original shipment weight. Returned package is lighter than original shipment.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.740Z"
+    },
+    {
+      "id": 4,
+      "user_id": 1,
+      "order_id": "ORD-5509",
+      "fraud_score": 5,
+      "risk_level": "Low Risk",
+      "reason": "Normal weight difference of 1.43%. Weight is within acceptable tolerance.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.741Z"
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "order_id": "ORD-2287",
+      "fraud_score": 92,
+      "risk_level": "High Risk",
+      "reason": "Critical weight mismatch of 40.48% detected. High probability of items missing or substituted. Returned package is lighter than original shipment.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.743Z"
+    },
+    {
+      "id": 6,
+      "user_id": 1,
+      "order_id": "ORD-8921",
+      "fraud_score": 79,
+      "risk_level": "High Risk",
+      "reason": "Critical weight mismatch of 25% detected. High probability of items missing or substituted. Returned package is heavier than original shipment.",
+      "status": "Pending Review",
+      "created_at": "2026-06-18T16:21:50.745Z"
+    }
+  ]
+}
