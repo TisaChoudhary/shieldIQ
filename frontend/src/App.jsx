@@ -33,7 +33,7 @@ const PortalLayout = ({ children, title }) => {
   const toggleMobileSidebar = () => setMobileSidebarOpen(!mobileSidebarOpen);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-none">
       {/* Sidebar Navigation */}
       <Sidebar isOpen={sidebarOpen} toggleSidebar={toggleSidebar} />
       
@@ -41,11 +41,11 @@ const PortalLayout = ({ children, title }) => {
       {mobileSidebarOpen && (
         <div 
           onClick={toggleMobileSidebar}
-          className="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-slate-900/40 md:hidden"
         >
           <div 
             onClick={(e) => e.stopPropagation()} 
-            className="w-64 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800"
+            className="w-60 h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800"
           >
             {/* Cloned Sidebar menu inside slideout */}
             <Sidebar isOpen={true} toggleSidebar={toggleMobileSidebar} />
@@ -54,8 +54,8 @@ const PortalLayout = ({ children, title }) => {
       )}
 
       {/* Main Content Layout Panel */}
-      <div className={`transition-all duration-300 min-h-screen flex flex-col
-        ${sidebarOpen ? 'md:pl-64' : 'md:pl-20'}
+      <div className={`min-h-screen flex flex-col transition-none
+        ${sidebarOpen ? 'md:pl-60' : 'md:pl-14'}
       `}>
         {/* Header Navbar */}
         <Navbar title={title} toggleMobileSidebar={toggleMobileSidebar} />
@@ -66,6 +66,7 @@ const PortalLayout = ({ children, title }) => {
         </main>
       </div>
     </div>
+
   );
 };
 

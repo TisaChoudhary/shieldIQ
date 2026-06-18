@@ -7,8 +7,6 @@ import {
   Scale, 
   Zap, 
   BarChart3, 
-  Mail, 
-  HelpCircle,
   Menu,
   X
 } from 'lucide-react';
@@ -22,30 +20,30 @@ const Landing = () => {
     {
       icon: Scale,
       title: "Weight Mismatch Analysis",
-      desc: "Automatically compare origin carrier shipping weights against return shipment scan weights."
+      desc: "Compare origin carrier shipping weights against return scan weights to identify substituted contents."
     },
     {
       icon: ShieldAlert,
       title: "Fraud Risk Scoring",
-      desc: "Receive dynamic scores (0-100) mapped to Low, Medium, and High-risk tiers upon return package scans."
+      desc: "Receive real-time risk scores (0-100) mapped to Low, Medium, and High-risk categories."
     },
     {
       icon: Zap,
-      title: "Instant Fraud Alerts",
-      desc: "Real-time notifications sent when severe weight discrepancies or swap patterns are identified."
+      title: "Automated Fraud Alerts",
+      desc: "Generate alerts immediately upon scanning package weight discrepancies at the receiving dock."
     },
     {
       icon: BarChart3,
-      title: "Sellers Analytics",
-      desc: "Identify problematic products, monitor return trends, and review regional fraud ratios instantly."
+      title: "Sellers Analytics Console",
+      desc: "Monitor safe vs. suspicious returns and track fraud trends across various product lines."
     }
   ];
 
   const steps = [
-    { num: "01", title: "Log the Order", desc: "Upload shipping order weight details directly or via automated shipping channels." },
-    { num: "02", title: "Log the Return", desc: "Once the package returns, scan and register the weight on your warehouse receiving dock." },
-    { num: "03", title: "Analyze & Score", desc: "ShieldIQ's fraud engine computes weight difference percentage and triggers instant status flags." },
-    { num: "04", title: "Action Alerts", desc: "Instantly process refunds for matching weights, or flag empty box and brick swaps for investigation." }
+    { num: "01", title: "Record Shipments", desc: "Log order reference IDs and original package weights into the system." },
+    { num: "02", title: "Scan Returns", desc: "Input returned package weights when items arrive at the warehouse." },
+    { num: "03", title: "Automated Analysis", desc: "Our fraud engine compares weights and determines the mismatch percentage." },
+    { num: "04", title: "Resolve Alerts", desc: "Flag suspicious claims for inspection, or approve refunds for matching packages." }
   ];
 
   const handleContactSubmit = (e) => {
@@ -54,58 +52,56 @@ const Landing = () => {
     setTimeout(() => {
       setContactSubmitted(false);
       setContactForm({ name: '', email: '', message: '' });
-    }, 3000);
+    }, 2500);
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-none">
       
       {/* Header / Navbar */}
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400">
-            <div className="p-2 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
-            <span className="text-xl tracking-tight text-slate-900 dark:text-white">ShieldIQ</span>
+      <header className="sticky top-0 z-50 bg-white border-b border-slate-200 dark:bg-slate-950 dark:border-slate-800">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+          <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+            <ShieldAlert className="w-5 h-5 text-slate-800 dark:text-slate-200" />
+            <span className="text-sm font-bold tracking-tight">ShieldIQ</span>
           </div>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a href="#features" className="hover:text-indigo-600 dark:hover:text-indigo-400">Features</a>
-            <a href="#how-it-works" className="hover:text-indigo-600 dark:hover:text-indigo-400">How It Works</a>
-            <a href="#pricing" className="hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
-            <a href="#contact" className="hover:text-indigo-600 dark:hover:text-indigo-400">Contact Us</a>
+          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <a href="#features" className="hover:text-slate-900 dark:hover:text-slate-200">Features</a>
+            <a href="#how-it-works" className="hover:text-slate-900 dark:hover:text-slate-200">How It Works</a>
+            <a href="#pricing" className="hover:text-slate-900 dark:hover:text-slate-200">Pricing</a>
+            <a href="#contact" className="hover:text-slate-900 dark:hover:text-slate-200">Contact</a>
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/login" className="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400">
+            <Link to="/login" className="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200">
               Log In
             </Link>
-            <Link to="/signup" className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition shadow-sm shadow-indigo-200 dark:shadow-none">
+            <Link to="/signup" className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-semibold dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 transition-none">
               Get Started
             </Link>
           </div>
 
           {/* Mobile Menu Icon */}
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-1.5 text-slate-500 rounded hover:bg-slate-100 dark:hover:bg-slate-800">
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Nav Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden px-4 pt-2 pb-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-            <a href="#features" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Features</a>
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-medium hover:text-indigo-600 dark:hover:text-indigo-400">How It Works</a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Pricing</a>
-            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
+          <div className="md:hidden px-4 pt-2 pb-6 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-2 text-xs font-semibold">
+            <a href="#features" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-500 hover:text-slate-900 dark:hover:text-slate-250">Features</a>
+            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-500 hover:text-slate-900 dark:hover:text-slate-250">How It Works</a>
+            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-500 hover:text-slate-900 dark:hover:text-slate-250">Pricing</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-slate-500 hover:text-slate-900 dark:hover:text-slate-250">Contact</a>
             <hr className="border-slate-100 dark:border-slate-800" />
-            <div className="flex flex-col gap-3 pt-2">
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="text-center py-2 font-medium hover:text-indigo-600 dark:hover:text-indigo-400">
+            <div className="flex flex-col gap-2 pt-2">
+              <Link to="/login" onClick={() => setMobileMenuOpen(false)} className="text-center py-2 text-slate-500 hover:text-slate-900 dark:hover:text-slate-250">
                 Log In
               </Link>
-              <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="text-center py-2.5 bg-indigo-600 text-white rounded-lg font-semibold shadow">
+              <Link to="/signup" onClick={() => setMobileMenuOpen(false)} className="text-center py-2 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded">
                 Get Started
               </Link>
             </div>
@@ -114,199 +110,176 @@ const Landing = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden bg-gradient-to-b from-indigo-50/50 via-transparent to-transparent dark:from-indigo-950/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-50 text-indigo-700 text-xs font-semibold rounded-full dark:bg-indigo-950/50 dark:text-indigo-300 mb-6">
-            <ShieldAlert className="w-3.5 h-3.5" /> E-commerce Return Fraud Prevention
-          </span>
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
-            Stop Return Fraud with <br/>
-            <span className="text-indigo-600 dark:text-indigo-400 bg-clip-text">Weight Mismatch Scoring</span>
+      <section className="py-20 lg:py-28 border-b border-slate-200 dark:border-slate-900">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+            Automated Return Fraud Mitigation <br/>
+            via Weight Discrepancy Auditing
           </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400">
-            ShieldIQ automatically compares shipping weights against return packages to identify empty boxes, counterfeit item swaps, and bracket return abuse before you issue refunds.
+          <p className="mt-4 max-w-xl mx-auto text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            ShieldIQ compares original carrier shipment weights with return package scan metrics. Flag empty boxes, incorrect products, and item swaps systematically.
           </p>
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/signup" className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-300 dark:shadow-none flex items-center justify-center gap-2 group">
-              Start Free Trial <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link to="/signup" className="w-full sm:w-auto px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-semibold dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 transition-none flex items-center justify-center gap-1.5">
+              Create Seller Account <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-            <a href="#how-it-works" className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 border border-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-800 rounded-xl font-bold transition flex items-center justify-center">
-              See How It Works
+            <a href="#how-it-works" className="w-full sm:w-auto px-5 py-2.5 bg-white border border-slate-250 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-800 dark:hover:bg-slate-850 rounded text-xs font-semibold transition-none flex items-center justify-center">
+              Documentation
             </a>
           </div>
         </div>
       </section>
 
-      {/* Core Features */}
-      <section id="features" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/50 dark:border-slate-900">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Built for High-Volume E-Commerce</h2>
-          <p className="mt-4 text-slate-600 dark:text-slate-400 text-base">
-            Protect your profit margins against malicious return actors. Monitor all inventory operations from one simple fraud assessment console.
-          </p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Features Column */}
+      <section id="features" className="py-16 max-w-5xl mx-auto px-4">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-8">Platform Features</h2>
+        <div className="grid md:grid-cols-2 gap-8">
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <div key={idx} className="p-6 bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl shadow-sm hover:shadow-md transition">
-                <div className="w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 rounded-lg mb-4">
-                  <Icon className="w-6 h-6" />
+              <div key={idx} className="flex gap-3 items-start">
+                <div className="p-2 border border-slate-200 text-slate-800 dark:border-slate-850 dark:text-slate-350 rounded bg-slate-50 dark:bg-slate-900">
+                  <Icon className="w-4 h-4" />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{feat.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{feat.desc}</p>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{feat.title}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">{feat.desc}</p>
+                </div>
               </div>
             );
           })}
         </div>
       </section>
 
-      {/* How It Works */}
-      <section id="how-it-works" className="py-20 bg-slate-100/50 dark:bg-slate-900/20 border-t border-slate-200/50 dark:border-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Simple 4-Step Analysis</h2>
-            <p className="mt-4 text-slate-600 dark:text-slate-400">
-              Integrate ShieldIQ effortlessly into your fulfillment center workflow.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* How It Works List */}
+      <section id="how-it-works" className="py-16 border-t border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/10">
+        <div className="max-w-5xl mx-auto px-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-8">Fulfillment Workflow</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((step, idx) => (
-              <div key={idx} className="relative p-6 bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl">
-                <span className="absolute top-4 right-4 text-4xl font-extrabold text-indigo-100 dark:text-indigo-950">{step.num}</span>
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 pt-4">{step.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">{step.desc}</p>
+              <div key={idx} className="p-5 border border-slate-200 bg-white rounded dark:border-slate-800 dark:bg-slate-900">
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 block mb-2">{step.num}</span>
+                <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-2">{step.title}</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-200/50 dark:border-slate-900">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Fair Pricing for Sellers of All Sizes</h2>
-          <p className="mt-4 text-slate-600 dark:text-slate-400">
-            Start small with our test tier and upgrade as your warehouse shipment counts grow.
-          </p>
-        </div>
+      {/* Pricing Grid */}
+      <section id="pricing" className="py-16 max-w-5xl mx-auto px-4 border-t border-slate-200 dark:border-slate-900">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-8">Platform Plans</h2>
         
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          {/* Free Plan */}
-          <div className="p-8 bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl flex flex-col justify-between">
+        <div className="grid md:grid-cols-3 gap-6">
+          {/* Free */}
+          <div className="p-6 border border-slate-200 dark:border-slate-800 rounded flex flex-col justify-between">
             <div>
-              <h3 className="text-lg font-bold">Starter Plan</h3>
-              <p className="text-xs text-slate-400 mt-1">For small stores starting security checks</p>
-              <div className="my-6">
-                <span className="text-4xl font-extrabold">$0</span>
-                <span className="text-slate-400 text-sm"> / month</span>
+              <h3 className="text-xs font-bold uppercase tracking-wider">Starter</h3>
+              <p className="text-xs text-slate-400 mt-1">Manual audits for micro stores</p>
+              <div className="my-4">
+                <span className="text-3xl font-bold table-num">$0</span>
+                <span className="text-slate-400 text-xs"> / mo</span>
               </div>
-              <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Up to 50 monthly orders</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Simple weight scoring</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Email alerts</li>
+              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-400" /> Up to 50 monthly orders</li>
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-400" /> Standard weight calculations</li>
               </ul>
             </div>
-            <Link to="/signup" className="mt-8 block text-center py-3 border border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 rounded-lg font-bold text-sm">
-              Sign Up Free
+            <Link to="/signup" className="mt-6 block text-center py-2 border border-slate-300 text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-350 dark:hover:bg-slate-850 rounded text-xs font-semibold">
+              Get Started
             </Link>
           </div>
 
-          {/* Pro Plan */}
-          <div className="p-8 bg-white border-2 border-indigo-500 dark:bg-slate-900 rounded-xl relative shadow-md flex flex-col justify-between">
-            <span className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Most Popular</span>
+          {/* Pro */}
+          <div className="p-6 border-2 border-slate-900 dark:border-slate-100 rounded flex flex-col justify-between relative bg-slate-50/50 dark:bg-slate-900/10">
+            <span className="absolute top-0 right-4 -translate-y-1/2 bg-slate-900 text-white text-[9px] font-bold px-2 py-0.5 rounded uppercase dark:bg-slate-100 dark:text-slate-900">Standard</span>
             <div>
-              <h3 className="text-lg font-bold">Growth Pro</h3>
-              <p className="text-xs text-slate-400 mt-1">For active Shopify and Amazon brands</p>
-              <div className="my-6">
-                <span className="text-4xl font-extrabold">$79</span>
-                <span className="text-slate-400 text-sm"> / month</span>
+              <h3 className="text-xs font-bold uppercase tracking-wider">Growth Pro</h3>
+              <p className="text-xs text-slate-400 mt-1">For active e-commerce brands</p>
+              <div className="my-4">
+                <span className="text-3xl font-bold table-num">$79</span>
+                <span className="text-slate-400 text-xs"> / mo</span>
               </div>
-              <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Up to 1,000 monthly orders</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Advanced fraud scoring model</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Multi-seat warehouse logins</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Dashboard Analytics charts</li>
+              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100" /> Up to 1,000 monthly orders</li>
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100" /> Advanced fraud scoring parameters</li>
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100" /> Dashboard Analytics charts</li>
               </ul>
             </div>
-            <Link to="/signup" className="mt-8 block text-center py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold text-sm shadow">
-              Get Started Pro
+            <Link to="/signup" className="mt-6 block text-center py-2 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-semibold dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900">
+              Get Started
             </Link>
           </div>
 
           {/* Enterprise */}
-          <div className="p-8 bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl flex flex-col justify-between">
+          <div className="p-6 border border-slate-200 dark:border-slate-800 rounded flex flex-col justify-between">
             <div>
-              <h3 className="text-lg font-bold">Enterprise</h3>
-              <p className="text-xs text-slate-400 mt-1">For scale volume and direct API checks</p>
-              <div className="my-6">
-                <span className="text-4xl font-extrabold">$249</span>
-                <span className="text-slate-400 text-sm"> / month</span>
+              <h3 className="text-xs font-bold uppercase tracking-wider">Enterprise</h3>
+              <p className="text-xs text-slate-400 mt-1">High-volume fulfillment API access</p>
+              <div className="my-4">
+                <span className="text-3xl font-bold table-num">$249</span>
+                <span className="text-slate-400 text-xs"> / mo</span>
               </div>
-              <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Unlimited monthly orders</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Real-time Warehouse API integrations</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Dedicated success manager</li>
-                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-emerald-500" /> Tailored custom risk tolerances</li>
+              <ul className="space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-400" /> Unlimited monthly orders</li>
+                <li className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-slate-400" /> API integration and dev webhooks</li>
               </ul>
             </div>
-            <a href="#contact" className="mt-8 block text-center py-3 border border-slate-200 dark:border-slate-800 dark:bg-slate-850 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-bold text-sm">
-              Contact Enterprise
+            <a href="#contact" className="mt-6 block text-center py-2 border border-slate-200 text-slate-800 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-350 dark:hover:bg-slate-850 rounded text-xs font-semibold">
+              Contact Sales
             </a>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-slate-100/50 dark:bg-slate-900/20 border-t border-slate-200/50 dark:border-slate-900">
-        <div className="max-w-xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Have Questions?</h2>
-            <p className="mt-3 text-slate-500 dark:text-slate-400">Drop us a line and our e-commerce security engineers will help you setup.</p>
-          </div>
-          <form onSubmit={handleContactSubmit} className="p-8 bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl space-y-4">
+      {/* Inquiry Form */}
+      <section id="contact" className="py-16 border-t border-slate-200 dark:border-slate-900 bg-slate-50/50 dark:bg-slate-900/10">
+        <div className="max-w-md mx-auto px-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 text-center mb-6">Contact Logistics Support</h2>
+          <form onSubmit={handleContactSubmit} className="p-5 border border-slate-200 bg-white rounded dark:bg-slate-900 dark:border-slate-800 space-y-3">
             <div>
-              <label className="block text-sm font-semibold mb-1 text-slate-700 dark:text-slate-300">Name</label>
+              <label className="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-450">Name</label>
               <input 
                 type="text" 
                 required
                 value={contactForm.name} 
                 onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-950 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
-                placeholder="Your Name"
+                className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 text-xs focus:outline-none focus:border-slate-500"
+                placeholder="Jane Logistics"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-1 text-slate-700 dark:text-slate-300">Email Address</label>
+              <label className="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-450">Email Address</label>
               <input 
                 type="email" 
                 required
                 value={contactForm.email} 
                 onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-950 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
-                placeholder="you@company.com"
+                className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 text-xs focus:outline-none focus:border-slate-500"
+                placeholder="jane@merchant.com"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-1 text-slate-700 dark:text-slate-300">Message</label>
+              <label className="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-450">Message</label>
               <textarea 
-                rows="4" 
+                rows="3" 
                 required
                 value={contactForm.message} 
                 onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-200 dark:border-slate-800 dark:bg-slate-950 rounded-lg text-sm focus:outline-none focus:border-indigo-500"
-                placeholder="Tell us about your return volume and warehouse workflow..."
+                className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 text-xs focus:outline-none focus:border-slate-500"
+                placeholder="Details of your return operations..."
               ></textarea>
             </div>
             <button 
               type="submit" 
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition"
+              className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 text-xs font-semibold rounded"
             >
-              Send Message
+              Submit Inquiry
             </button>
             {contactSubmitted && (
-              <p className="text-center text-sm font-medium text-emerald-600 animate-pulse">
-                Thank you! Your inquiry was sent successfully. We will reach back within 24 hours.
+              <p className="text-center text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                Inquiry registered successfully. We will follow up shortly.
               </p>
             )}
           </form>
@@ -314,14 +287,11 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-2 font-bold text-slate-400">
-            <ShieldAlert className="w-5 h-5 text-indigo-500" />
-            <span>ShieldIQ Inc.</span>
-          </div>
-          <span className="text-sm text-slate-400">
-            &copy; 2026 ShieldIQ. All rights reserved. Protect your warehouse checks.
+      <footer className="py-8 border-t border-slate-200 dark:border-slate-900 bg-white dark:bg-slate-950">
+        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-450 text-slate-400">
+          <span>ShieldIQ Systems.</span>
+          <span>
+            &copy; 2026 ShieldIQ. All rights reserved. E-commerce Security auditing tool.
           </span>
         </div>
       </footer>

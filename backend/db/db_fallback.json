@@ -6,6 +6,13 @@
       "email": "seller@shieldiq.com",
       "password": "$2a$10$9mAH.IKF4BMEAeeaHdXIQu0O0ANmg9m6NlfPhYTAcnjp51OETl/2.",
       "created_at": "2026-06-18T16:21:50.728Z"
+    },
+    {
+      "id": 2,
+      "name": "amazon",
+      "email": "tisacchoudhary@gmail.com",
+      "password": "$2a$10$XFKNqWAV9RHoHIIZU8UEwOSyqg66l8hsqNHrBF7Yu1Uw13n485uPC",
+      "created_at": "2026-06-18T16:50:53.892Z"
     }
   ],
   "orders": [

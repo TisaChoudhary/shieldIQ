@@ -35,39 +35,37 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
   return (
     <aside 
-      className={`fixed top-0 left-0 z-30 h-screen transition-all duration-300 bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between
-        ${isOpen ? 'w-64' : 'w-20'}
+      className={`fixed top-0 left-0 z-30 h-screen bg-white border-r border-slate-200 dark:bg-slate-900 dark:border-slate-800 flex flex-col justify-between
+        ${isOpen ? 'w-60' : 'w-14'}
       `}
     >
       {/* Brand Header */}
       <div>
-        <div className="flex items-center justify-between h-16 px-4 border-b border-slate-200 dark:border-slate-800">
-          <Link to="/dashboard" className="flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400">
-            <div className="p-2 bg-indigo-100 rounded-lg dark:bg-indigo-900/50">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            {isOpen && <span className="text-xl tracking-tight text-slate-800 dark:text-white">ShieldIQ</span>}
+        <div className="flex items-center justify-between h-14 px-3.5 border-b border-slate-200 dark:border-slate-800">
+          <Link to="/dashboard" className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+            <ShieldCheck className="w-5 h-5 text-slate-800 dark:text-slate-200" />
+            {isOpen && <span className="text-sm font-bold tracking-tight">ShieldIQ</span>}
           </Link>
           {isOpen && (
             <button 
               onClick={toggleSidebar} 
-              className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 hidden md:block text-slate-400"
+              className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hidden md:block"
             >
-              <ChevronLeft className="w-5 h-5" />
+              <ChevronLeft className="w-4 h-4" />
             </button>
           )}
           {!isOpen && (
             <button 
               onClick={toggleSidebar} 
-              className="p-1 mx-auto rounded hover:bg-slate-100 dark:hover:bg-slate-800 hidden md:block text-slate-400"
+              className="p-1 mx-auto text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hidden md:block"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight className="w-4 h-4" />
             </button>
           )}
         </div>
 
         {/* Menu Navigation */}
-        <nav className="mt-6 px-3 space-y-1">
+        <nav className="mt-4 px-2 space-y-0.5">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activePath === item.path;
@@ -75,15 +73,15 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium transition-all duration-200 group
+                className={`flex items-center gap-2.5 px-2.5 py-2 rounded text-xs font-medium transition-none
                   ${isActive 
-                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400' 
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/60 dark:hover:text-slate-100'
+                    ? 'bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white font-semibold' 
+                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/40 dark:hover:text-slate-100'
                   }
                 `}
               >
-                <Icon className={`w-5 h-5 flex-shrink-0 transition-transform duration-200 group-hover:scale-110
-                  ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-500 dark:group-hover:text-slate-300'}
+                <Icon className={`w-4 h-4 flex-shrink-0
+                  ${isActive ? 'text-slate-900 dark:text-white' : 'text-slate-400'}
                 `} />
                 {isOpen && <span>{item.name}</span>}
               </Link>
@@ -93,27 +91,27 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       </div>
 
       {/* Account / Footer profile */}
-      <div className="p-3 border-t border-slate-200 dark:border-slate-800">
-        <div className="flex items-center justify-between">
+      <div className="p-2 border-t border-slate-200 dark:border-slate-800">
+        <div className="flex items-center justify-between gap-1">
           {isOpen && (
-            <div className="flex items-center gap-3 overflow-hidden">
-              <div className="flex items-center justify-center w-9 h-9 bg-indigo-100 text-indigo-600 rounded-full font-bold dark:bg-indigo-950/40 dark:text-indigo-400">
+            <div className="flex items-center gap-2 overflow-hidden pl-1">
+              <div className="flex items-center justify-center w-7 h-7 bg-slate-200 text-slate-700 rounded-sm font-semibold text-xs dark:bg-slate-800 dark:text-slate-300">
                 {user.name ? user.name.charAt(0).toUpperCase() : 'U'}
               </div>
               <div className="flex flex-col text-left truncate">
-                <span className="text-sm font-semibold text-slate-700 dark:text-slate-200 truncate">{user.name || 'User'}</span>
-                <span className="text-xs text-slate-400 truncate">{user.email || 'seller@shieldiq.com'}</span>
+                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{user.name || 'User'}</span>
+                <span className="text-[10px] text-slate-400 truncate">{user.email || 'seller@shieldiq.com'}</span>
               </div>
             </div>
           )}
           <button
             onClick={handleLogout}
             title="Log Out"
-            className={`p-2 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-950/20 dark:hover:text-rose-400 transition-colors duration-200
+            className={`p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 dark:hover:text-rose-400
               ${!isOpen ? 'mx-auto' : ''}
             `}
           >
-            <LogOut className="w-5 h-5" />
+            <LogOut className="w-4 h-4" />
           </button>
         </div>
       </div>

@@ -15,9 +15,8 @@ const Login = () => {
   const [infoMessage, setInfoMessage] = useState('');
 
   useEffect(() => {
-    // Check if redirecting from expired token session
     if (searchParams.get('expired')) {
-      setInfoMessage('Your session has expired. Please log in again.');
+      setInfoMessage('Session expired. Please sign in again.');
     }
   }, [searchParams]);
 
@@ -30,17 +29,15 @@ const Login = () => {
     try {
       const response = await api.post('/auth/login', { email, password });
       
-      // Save credentials to local storage
       localStorage.setItem('token', response.data.token);
       localStorage.setItem('user', JSON.stringify(response.data.user));
       
-      // Redirect
       navigate('/dashboard');
     } catch (err) {
       console.error(err);
       setError(
         err.response?.data?.message || 
-        'Unable to connect. Please check your credentials or backend status.'
+        'Login failed. Confirm server status and credentials.'
       );
     } finally {
       setLoading(false);
@@ -48,110 +45,102 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 sm:px-6 transition-colors duration-200">
-      <div className="max-w-md w-full space-y-8 p-8 bg-white border border-slate-200 rounded-2xl dark:bg-slate-900 dark:border-slate-800 shadow-xl glass-panel">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 sm:px-6 transition-none">
+      <div className="max-w-sm w-full p-6 bg-white border border-slate-200 rounded dark:bg-slate-900 dark:border-slate-800 shadow-none">
         
         {/* Header / Brand */}
         <div className="text-center">
-          <Link to="/" className="inline-flex items-center gap-2 font-bold text-indigo-600 dark:text-indigo-400 justify-center">
-            <div className="p-2 bg-indigo-100 dark:bg-indigo-900/50 rounded-lg">
-              <ShieldAlert className="w-6 h-6" />
-            </div>
-            <span className="text-2xl tracking-tight text-slate-800 dark:text-white">ShieldIQ</span>
+          <Link to="/" className="inline-flex items-center gap-2 font-semibold text-slate-800 dark:text-white justify-center">
+            <ShieldAlert className="w-5 h-5 text-slate-900 dark:text-slate-100" />
+            <span className="text-sm font-bold tracking-tight">ShieldIQ</span>
           </Link>
-          <h2 className="mt-6 text-3xl font-extrabold text-slate-950 dark:text-white">
-            Log in to your account
+          <h2 className="mt-4 text-lg font-bold text-slate-900 dark:text-white">
+            Sign in to ShieldIQ
           </h2>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-            Or{' '}
-            <Link to="/signup" className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300">
-              create a new seller account
-            </Link>
-          </p>
         </div>
 
         {/* Dynamic Alerts */}
         {error && (
-          <div className="p-3 bg-rose-50 text-rose-700 text-sm font-semibold rounded-lg border border-rose-200 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/50 text-center">
+          <div className="mt-4 p-2 bg-rose-50 text-rose-700 text-xs font-semibold rounded border border-rose-250 dark:bg-rose-950/20 dark:text-rose-450 dark:border-rose-900/50 text-center">
             {error}
           </div>
         )}
 
         {infoMessage && (
-          <div className="p-3 bg-amber-50 text-amber-700 text-sm font-semibold rounded-lg border border-amber-200 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/50 text-center">
+          <div className="mt-4 p-2 bg-amber-50 text-amber-700 text-xs font-semibold rounded border border-amber-250 dark:bg-amber-950/20 dark:text-amber-450 dark:border-amber-900/50 text-center">
             {infoMessage}
           </div>
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-semibold mb-1 text-slate-700 dark:text-slate-300">Email Address</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-slate-200 bg-white rounded-lg dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"
-                  placeholder="name@company.com"
-                />
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label className="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-400">Email Address</label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                <Mail className="w-4 h-4" />
               </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold mb-1 text-slate-700 dark:text-slate-300">Password</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Lock className="w-5 h-5" />
-                </div>
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autocomplete="current-password"
-                  className="w-full pl-10 pr-10 py-2 border border-slate-200 bg-white rounded-lg dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-indigo-500 text-sm"
-                  placeholder="••••••••"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-500"
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-8 pr-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-slate-500 text-xs"
+                placeholder="name@company.com"
+              />
             </div>
           </div>
 
-          {/* Remember & Recovery links */}
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer">
-              <input type="checkbox" className="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer border-slate-200 dark:border-slate-800 dark:bg-slate-950" />
-              <span>Remember me</span>
+          <div>
+            <label className="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-400">Password</label>
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                <Lock className="w-4 h-4" />
+              </div>
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autocomplete="current-password"
+                className="w-full pl-8 pr-8 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-slate-500 text-xs"
+                placeholder="••••••••"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Recovery and submit */}
+          <div className="flex items-center justify-between text-xs pt-1">
+            <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 cursor-pointer">
+              <input type="checkbox" className="rounded text-slate-900 border-slate-200 dark:border-slate-800 dark:bg-slate-950 cursor-pointer focus:ring-0" />
+              <span>Keep me logged in</span>
             </label>
-            <Link to="/forgot-password" className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300">
-              Forgot password?
+            <Link to="/forgot-password" className="font-semibold text-slate-900 dark:text-slate-350 hover:underline">
+              Reset Password
             </Link>
           </div>
 
-          {/* Submit */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-sm transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 flex items-center justify-center gap-2 shadow hover:shadow-md disabled:opacity-50"
+            className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded text-xs transition-none dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-900 disabled:opacity-50"
           >
-            {loading ? 'Logging in...' : 'Log In'}
+            {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="text-center text-xs text-slate-400 pt-4 border-t border-slate-100 dark:border-slate-800">
-          Demo login: <span className="font-medium text-indigo-500">seller@shieldiq.com</span> / <span className="font-medium text-indigo-500">password123</span>
+        <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center text-[10px] text-slate-450 text-slate-400">
+          New to ShieldIQ?{' '}
+          <Link to="/signup" className="font-semibold text-slate-900 dark:text-slate-350 hover:underline">
+            Register store
+          </Link>
         </div>
       </div>
     </div>
