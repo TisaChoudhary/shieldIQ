@@ -40,8 +40,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       `}
     >
       {/* Brand Header */}
-      <div>
-        <div className="flex items-center justify-between h-14 px-3.5 border-b border-slate-200 dark:border-slate-800">
+      {/* Brand Header & Navigation wrapper */}
+      <div className="flex-1 flex flex-col min-h-0 overflow-y-auto">
+        {/* Brand Header */}
+        <div className="flex items-center justify-between h-14 px-3.5 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
           <Link to="/dashboard" className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
             <ShieldCheck className="w-5 h-5 text-slate-800 dark:text-slate-200" />
             {isOpen && <span className="text-sm font-bold tracking-tight">ShieldIQ</span>}
@@ -65,7 +67,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         </div>
 
         {/* Menu Navigation */}
-        <nav className="mt-4 px-2 space-y-0.5">
+        <nav className="mt-4 px-2 space-y-0.5 flex-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activePath === item.path;
@@ -91,7 +93,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       </div>
 
       {/* Account / Footer profile */}
-      <div className="p-2 border-t border-slate-200 dark:border-slate-800">
+      <div className="p-2 border-t border-slate-200 dark:border-slate-800 flex-shrink-0">
         <div className="flex items-center justify-between gap-1">
           {isOpen && (
             <div className="flex items-center gap-2 overflow-hidden pl-1">

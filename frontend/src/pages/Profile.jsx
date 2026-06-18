@@ -172,7 +172,7 @@ const Profile = () => {
                 required
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                autocomplete="current-password"
+                autoComplete="current-password"
                 placeholder="Enter current password"
                 className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-slate-500 text-xs text-slate-800 dark:text-slate-200"
               />
@@ -186,7 +186,7 @@ const Profile = () => {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  autocomplete="new-password"
+                  autoComplete="new-password"
                   placeholder="At least 6 characters"
                   className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-slate-500 text-xs text-slate-800 dark:text-slate-200"
                 />
@@ -199,7 +199,7 @@ const Profile = () => {
                   required
                   value={confirmNewPassword}
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
-                  autocomplete="new-password"
+                  autoComplete="new-password"
                   placeholder="Match password above"
                   className="w-full px-3 py-1.5 border border-slate-200 bg-white rounded dark:bg-slate-950 dark:border-slate-800 focus:outline-none focus:border-slate-500 text-xs text-slate-800 dark:text-slate-200"
                 />

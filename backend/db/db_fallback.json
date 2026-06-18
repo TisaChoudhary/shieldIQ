@@ -87,6 +87,15 @@
       "customer_id": "CUST-780",
       "original_weight": 1.8,
       "order_date": "2026-06-14"
+    },
+    {
+      "id": 9,
+      "user_id": 2,
+      "order_id": "Tisa ",
+      "product_name": "mobile",
+      "customer_id": "cut4545",
+      "original_weight": 10.9,
+      "order_date": "2026-06-18"
     }
   ],
   "returns": [
@@ -147,7 +156,7 @@
       "fraud_score": 100,
       "risk_level": "High Risk",
       "reason": "Critical weight mismatch of 66.67% detected. High probability of items missing or substituted. Returned package is lighter than original shipment.",
-      "status": "Pending Review",
+      "status": "Flagged Fraudulent",
       "created_at": "2026-06-18T16:21:50.737Z"
     },
     {

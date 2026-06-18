@@ -68,11 +68,11 @@ const queryFallback = (sql, params = []) => {
   const sqlTrim = sql.trim().replace(/\s+/g, ' ');
 
   // COUNT(*) Queries
-  if (sqlTrim.match(/SELECT COUNT\(\*\) FROM users/i)) {
+  if (sqlTrim.match(/SELECT COUNT\(\*\)(\s+as\s+\w+)?\s+FROM\s+users/i)) {
     return { rows: [{ count: data.users.length }] };
   }
 
-  if (sqlTrim.match(/SELECT COUNT\(\*\) FROM orders/i)) {
+  if (sqlTrim.match(/SELECT COUNT\(\*\)(\s+as\s+\w+)?\s+FROM\s+orders/i)) {
     if (sqlTrim.includes('user_id = $1')) {
       const list = data.orders.filter(o => o.user_id === parseInt(params[0]));
       return { rows: [{ count: list.length }] };
@@ -80,7 +80,7 @@ const queryFallback = (sql, params = []) => {
     return { rows: [{ count: data.orders.length }] };
   }
 
-  if (sqlTrim.match(/SELECT COUNT\(\*\) FROM returns/i)) {
+  if (sqlTrim.match(/SELECT COUNT\(\*\)(\s+as\s+\w+)?\s+FROM\s+returns/i)) {
     if (sqlTrim.includes('user_id = $1')) {
       const list = data.returns.filter(r => r.user_id === parseInt(params[0]));
       return { rows: [{ count: list.length }] };
@@ -88,7 +88,7 @@ const queryFallback = (sql, params = []) => {
     return { rows: [{ count: data.returns.length }] };
   }
 
-  if (sqlTrim.match(/SELECT COUNT\(\*\) FROM fraud_alerts/i)) {
+  if (sqlTrim.match(/SELECT COUNT\(\*\)(\s+as\s+\w+)?\s+FROM\s+fraud_alerts/i)) {
     let list = data.fraud_alerts;
     if (sqlTrim.includes('user_id = $1')) {
       list = list.filter(a => a.user_id === parseInt(params[0]));
@@ -290,10 +290,24 @@ const queryFallback = (sql, params = []) => {
   }
 
   // 15. UPDATE fraud_alerts status
-  if (sqlTrim.match(/UPDATE fraud_alerts SET status = \$1 WHERE id = \$2 AND user_id = \$3/i)) {
+  if (sqlTrim.includes('UPDATE fraud_alerts SET status = $1') && sqlTrim.includes('id = $2') && sqlTrim.includes('user_id = $3')) {
     const idx = data.fraud_alerts.findIndex(a => a.id === parseInt(params[1]) && a.user_id === parseInt(params[2]));
     if (idx !== -1) {
       data.fraud_alerts[idx].status = params[0];
+      saveFallbackData(data);
+      return { rows: [data.fraud_alerts[idx]] };
+    }
+    return { rows: [] };
+  }
+
+  // UPDATE fraud_alerts fields (e.g. from order/return updates)
+  if (sqlTrim.includes('UPDATE fraud_alerts SET') && sqlTrim.includes('fraud_score = $1') && sqlTrim.includes('id = $5')) {
+    const idx = data.fraud_alerts.findIndex(a => a.id === parseInt(params[4]));
+    if (idx !== -1) {
+      data.fraud_alerts[idx].fraud_score = parseInt(params[0]);
+      data.fraud_alerts[idx].risk_level = params[1];
+      data.fraud_alerts[idx].reason = params[2];
+      data.fraud_alerts[idx].status = params[3];
       saveFallbackData(data);
       return { rows: [data.fraud_alerts[idx]] };
     }
